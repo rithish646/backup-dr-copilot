@@ -2,10 +2,12 @@
 
 An AI-assisted, read-only copilot for backup and disaster-recovery operations. It answers operational questions and helps triage backup failures using a curated knowledge base of sanitised runbooks written from real enterprise backup experience (Commvault, Rubrik, NetBackup, Druva, Azure Backup, AWS EC2/AMI restores).
 
+**Current status:** Day 1 complete — five sanitised operational runbooks are in `runbooks/`. Next step: a Python reader/search tool over the runbooks, followed by chunking, embeddings and grounded retrieval.
+
 ## Why this project
 Backup teams handle repetitive failure triage under time pressure: media agent outages, snapshot failures, tape rotation issues, restore requests. This copilot retrieves the relevant runbook procedure and explains the next steps with sources, so an engineer can act faster and consistently. It is read-only by design: it advises, it never executes changes.
 
-## How it works
+## Planned Architecture
 1. Runbooks (Markdown) are split into chunks and embedded into a local vector store (Chroma/FAISS).
 2. A user question is embedded and matched against the runbook chunks.
 3. The most relevant chunks are passed to an LLM with a strict instruction to answer only from the retrieved runbooks and cite them.
@@ -20,7 +22,7 @@ Backup teams handle repetitive failure triage under time pressure: media agent o
 
 All runbooks are sanitised: no client names, server names, or environment-specific data.
 
-## Tech stack
+## Planned Tech stack
 - Python
 - LLM API with retrieval-augmented generation (RAG)
 - Chroma/FAISS vector store (local, free)
@@ -35,6 +37,7 @@ All runbooks are sanitised: no client names, server names, or environment-specif
 
 ## Roadmap
 - [x] Sanitised runbook knowledge base
+- [ ] Python runbook reader and keyword search
 - [ ] Chunking + embeddings + vector store
 - [ ] Retrieval + grounded answering with citations
 - [ ] Evaluation set (15–20 questions) and failure review
